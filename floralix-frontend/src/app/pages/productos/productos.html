@@ -1,0 +1,74 @@
+<div class="products-page">
+  
+
+  <h2 class="section-title">Nuestros Productos</h2>
+
+  <div class="carousel-container">
+  
+    
+    <div class="carousel-track">
+      <p *ngIf="productos.length === 0" class="loading-msg">Cargando productos...</p>
+
+      <div class="card" *ngFor="let prod of productos">
+        
+        <div *ngIf="username === 'admin'" class="admin-actions">
+          <button (click)="editarProducto(prod)" title="Editar">✏️</button>
+          <button (click)="eliminarProducto(prod.id!)" title="Eliminar">🗑️</button>
+        </div>
+
+        <div class="img-wrapper">
+          <img [src]="prod.imagenUrl || 'https://via.placeholder.com/300x300?text=Flor'" alt="{{ prod.nombre }}">
+        </div>
+
+        <div class="card-body">
+          <h3>{{ prod.nombre }}</h3>
+          <p class="price">S/ {{ prod.precio | number:'1.2-2' }}</p>
+          
+          <div class="quantity">
+            <button (click)="disminuir(prod.id!)">-</button>
+            <span>{{ cantidades[prod.id!] }}</span>
+            <button (click)="aumentar(prod.id!)">+</button>
+          </div>
+
+          <a href="#" class="buy-now">Comprar ahora</a>
+          
+          <button (click)="agregarAlCarrito(prod)" class="btn-add-cart">
+            Añadir al carrito
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <button *ngIf="username === 'admin'" class="btn-floating-add" (click)="abrirModal()">
+    + Nuevo Producto
+  </button>
+
+  <div class="modal-overlay" *ngIf="mostrarModal">
+    <div class="modal-content">
+      <h3>{{ idEditando !== null ? 'Editar Producto' : 'Nuevo Producto' }}</h3>
+      
+      <input type="text" [(ngModel)]="nuevoProducto.nombre" placeholder="Nombre del producto">
+      <input type="text" [(ngModel)]="nuevoProducto.descripcion" placeholder="Descripción">
+      <input type="text" [(ngModel)]="nuevoProducto.imagenUrl" placeholder="URL de la imagen (ej: https://...)">
+      <input type="number" [(ngModel)]="nuevoProducto.precio" placeholder="Precio (S/)" min="0.1">
+      <input type="number" [(ngModel)]="nuevoProducto.stock" placeholder="Stock" min="0">
+      
+      <select [(ngModel)]="nuevoProducto.categoria">
+        <option value="">Seleccione Categoría</option>
+        <option value="Rosas">Rosas</option>
+        <option value="Tulipanes">Tulipanes</option>
+        <option value="Arreglos">Arreglos</option>
+      </select>
+      
+      <div class="modal-actions">
+        <button (click)="guardarProducto()" class="btn-save">
+          {{ idEditando !== null ? 'Actualizar' : 'Guardar' }}
+        </button>
+        <button (click)="cerrarModal()" class="btn-cancel">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+</div>

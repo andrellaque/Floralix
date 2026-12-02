@@ -1,0 +1,99 @@
+<!-- BARRA SUPERIOR -->
+<div class="top-bar">
+  <div class="location">
+    <span>📍 ¿A dónde envías?</span>
+    <button class="btn-location">Elegir</button>
+  </div>
+</div>
+
+<!-- HEADER PRINCIPAL -->
+<header class="main-header">
+  <div class="logo">
+    <h1>Floralix🌸</h1>
+  </div>
+
+  <div class="search-bar">
+    <input type="text" placeholder="Buscar arreglos florales...">
+  </div>
+
+  <div class="user-actions">
+    <!-- Si hay usuario, muestra su nombre y botón de salir -->
+    <ng-container *ngIf="username; else noSession">
+      <span class="welcome-text">Hola, <strong>{{ username }}</strong> 🌸</span>
+      <button (click)="cerrarSesion()" class="btn-logout">Cerrar Sesión</button>
+    </ng-container>
+
+    <!-- Si NO hay usuario, muestra el botón de Iniciar Sesión -->
+    <ng-template #noSession>
+      <a routerLink="/login" class="btn-login">Iniciar Sesión</a>
+    </ng-template>
+
+        <!-- El carrito con su contador y enlace -->
+    <a routerLink="/carrito" class="cart-icon-container">
+      <button class="icon-btn">🛒</button>
+      <span class="cart-badge" *ngIf="cantidadCarrito > 0">{{ cantidadCarrito }}</span>
+    </a>
+  </div>
+</header>
+
+<!-- NAVEGACIÓN (SOLO 3 OPCIONES) -->
+<nav class="main-nav">
+  <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Inicio</a>
+  <a routerLink="/productos" routerLinkActive="active">Catálogo</a>
+  <a routerLink="/contacto" routerLinkActive="active">Contacto</a>
+</nav>
+
+<!-- AQUÍ SE RENDERIZAN TUS PÁGINAS -->
+<main class="content">
+  <router-outlet></router-outlet>
+</main>
+
+<!-- FOOTER GLOBAL -->
+<footer class="main-footer">
+  <div class="footer-container">
+    
+    <!-- Columna 1: Logo y descripción -->
+    <div class="footer-col">
+      <h2 class="footer-logo">Floralix🌸</h2>
+      <p class="footer-desc">Regala emociones con nuestros arreglos florales diseñados a mano. Flores frescas para cada ocasión especial.</p>
+    </div>
+
+    <!-- Columna 2: Enlaces rápidos -->
+    <div class="footer-col">
+      <h3>Enlaces Rápidos</h3>
+      <ul>
+        <li><a routerLink="/">Inicio</a></li>
+        <li><a routerLink="/productos">Catálogo</a></li>
+        <li><a routerLink="/contacto">Contacto</a></li>
+        <li><a routerLink="/login">Iniciar Sesión</a></li>
+      </ul>
+    </div>
+
+    <!-- Columna 3: Contacto -->
+    <div class="footer-col">
+      <h3>Contacto</h3>
+      <ul>
+        <li>📍 Av. Las Flores 123, Lima</li>
+        <li>📞 +51 987 654 321</li>
+        <li>✉️ ventas@floralix.com</li>
+        <li>🕒 Lunes a Sábado: 9am - 8pm</li>
+      </ul>
+    </div>
+
+    <!-- Columna 4: Redes Sociales -->
+    <div class="footer-col">
+      <h3>Síguenos</h3>
+      <div class="social-links">
+        <a href="#">📘</a>
+        <a href="#">📸</a>
+        <a href="#">🎵</a>
+      </div>
+    </div>
+
+  </div>
+  
+  <!-- Copyright -->
+  <div class="footer-bottom">
+    <p>&copy; 2026 Floralix. Todos los derechos reservados. Hecho con 💖 en Perú.</p>
+  </div>
+</footer>
